@@ -24,7 +24,7 @@ services:
       - 127.0.0.1:8080:8080
 
   frontend:
-    image: node:26-slim@sha256:ec7758ee051e457b468b32bde57b0879010b325bb9862718e9615225ce4aaae1
+    image: node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
     working_dir: /src/frontend
     command: sh -c 'npm ci && npm run dev -- --host 0.0.0.0'
     environment:
