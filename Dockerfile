@@ -25,7 +25,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # --- Python tooling shared by the build and dev stages ----------------------------------------
-FROM python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS python-tools
+FROM python:3.14-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS python-tools
 ARG UV_VERSION=0.12.19
 # Runs a command that also trusts the optional `extra_ca` secret next to the system roots. The
 # combined bundle is a temporary file removed before the RUN step ends.
@@ -78,7 +78,7 @@ EXPOSE 8080
 CMD ["sh", "-c", "uv sync --frozen && uv run --no-sync mealmate db upgrade && exec uv run --no-sync uvicorn app.main:create_app --factory --reload --port \"$UVICORN_PORT\""]
 
 # --- Runtime ------------------------------------------------------------------------------------
-FROM python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 AS runtime
+FROM python:3.14-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0 AS runtime
 
 # Non-root user (SEC-09); pip is a build tool and not needed at runtime.
 RUN groupadd --gid 10001 mealmate \
